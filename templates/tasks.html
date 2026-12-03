@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EOS | Onboarding Tasks</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263B50;
+}
+
+.header {
+    background: #263B50;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2 { margin: 0; }
+
+.header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.subtitle { color: #78889a; }
+
+.task-card {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 18px rgba(30,50,80,0.05);
+}
+
+.number {
+    background: #e7f1fa;
+    color: #367ba9;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.details { flex: 1; }
+
+.details h3 { margin: 0 0 8px; }
+
+.details p {
+    margin: 0;
+    color: #78889a;
+    font-size: 14px;
+}
+
+.button {
+    background: #263B50;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.button:hover { background: #4e8ebb; }
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #4e8ebb;
+    text-decoration: none;
+}
+
+@media(max-width:650px) {
+    .task-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>EOS | Employee Portal</h2>
+    <a href="/dashboard">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>My Onboarding Tasks</h1>
+    <p class="subtitle">
+        Follow these steps to complete your employee onboarding journey.
+    </p>
+
+    <div class="task-card">
+        <div class="number">01</div>
+        <div class="details">
+            <h3>Complete Employee Profile</h3>
+            <p>Submit your personal and professional information.</p>
+        </div>
+        <a href="/profile" class="button">Complete Profile →</a>
+    </div>
+
+    <div class="task-card">
+        <div class="number">02</div>
+        <div class="details">
+            <h3>Upload Required Documents</h3>
+            <p>Submit the necessary documents for HR verification.</p>
+        </div>
+        <a href="/upload" class="button">Upload Documents →</a>
+    </div>
+
+    <div class="task-card">
+        <div class="number">03</div>
+        <div class="details">
+            <h3>Explore Training Resources</h3>
+            <p>Review company policies and employee training materials.</p>
+        </div>
+        <a href="/training" class="button">View Training →</a>
+    </div>
+
+    <div class="task-card">
+        <div class="number">04</div>
+        <div class="details">
+            <h3>HR Document Verification</h3>
+            <p>Check the status of your submitted documents.</p>
+        </div>
+        <a href="/hr" class="button">HR Dashboard →</a>
+    </div>
+
+    <a href="/dashboard" class="back">← Return to Dashboard</a>
+
+</div>
+
+</body>
+</html>

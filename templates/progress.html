@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EOS | Onboarding Progress</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263B50;
+}
+
+.header {
+    background: #263B50;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.subtitle {
+    color: #78889a;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(30,50,80,0.05);
+}
+
+.stat-card p {
+    color: #78889a;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+    margin: 12px 0;
+    color: #263B50;
+}
+
+.section {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-top: 25px;
+    box-shadow: 0 5px 18px rgba(30,50,80,0.05);
+}
+
+.progress-item {
+    margin: 25px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+progress {
+    width: 100%;
+    height: 11px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e7edf3;
+}
+
+progress::-webkit-progress-bar {
+    background: #e7edf3;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: #4e8ebb;
+    border-radius: 20px;
+}
+
+progress::-moz-progress-bar {
+    background: #4e8ebb;
+    border-radius: 20px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #4e8ebb;
+    text-decoration: none;
+}
+
+@media(max-width:700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>EOS | Employee Portal</h2>
+    <a href="/dashboard">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Onboarding Progress</h1>
+
+    <p class="subtitle">
+        Monitor your onboarding activities and document verification status.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Employee Profiles Saved</p>
+            <h2>{{ employee_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Documents Submitted</p>
+            <h2>{{ document_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Documents Approved</p>
+            <h2>{{ approved_count }}</h2>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Onboarding Activity Overview</h2>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Employee Profile</span>
+                <span>{{ 'Completed' if employee_count > 0 else 'Pending' }}</span>
+            </div>
+
+            <progress value="{{ 1 if employee_count > 0 else 0 }}" max="1"></progress>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Document Submission</span>
+                <span>{{ 'Submitted' if document_count > 0 else 'Pending' }}</span>
+            </div>
+
+            <progress value="{{ 1 if document_count > 0 else 0 }}" max="1"></progress>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>HR Verification</span>
+                <span>{{ approved_count }} / {{ document_count }} Approved</span>
+            </div>
+
+            <progress
+                value="{{ approved_count }}"
+                max="{{ document_count if document_count > 0 else 1 }}">
+            </progress>
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back">← Return to Dashboard</a>
+
+</div>
+
+</body>
+</html>

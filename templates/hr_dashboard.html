@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EOS - HR Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #263B50;
+        }
+
+        .document-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .status {
+            color: #d18b20;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .approve {
+            background: #369b70;
+        }
+
+        .reject {
+            background: #d9534f;
+        }
+
+        a {
+            color: #4e8ebb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>EOS - HR Dashboard</h1>
+    <p>Manage and verify employee documents.</p>
+
+    <h2>Submitted Documents</h2>
+
+    {% for document in documents %}
+
+    <div class="document-card">
+
+        <h3>{{ document[1] }}</h3>
+
+        <p>Document: {{ document[2] }}</p>
+
+        <p>Status:
+            <span class="status">{{ document[3] }}</span>
+        </p>
+
+        <a href="{{ url_for('view_document', filename=document[2]) }}"
+           target="_blank">View Document</a>
+
+        <br><br>
+
+        <form method="POST" action="/verify/{{ document[0] }}">
+            <button class="approve" name="status" value="Approved">
+                Approve
+            </button>
+
+            <button class="reject" name="status" value="Rejected">
+                Reject
+            </button>
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p>No documents have been submitted yet.</p>
+
+    {% endfor %}
+
+    <br>
+    <a href="/dashboard">Back to Employee Dashboard</a>
+
+</div>
+
+</body>
+</html>

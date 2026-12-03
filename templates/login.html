@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EOS - Employee Login</title>
+
+    <style>
+
+        body {
+            background-color: #bbdaf1;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            color: #263B50;
+        }
+
+        p {
+            color: #718096;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #4e8ebb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <h1>LOGIN</h1>
+
+        <p>Employee Login</p>
+
+        <form method="POST">
+
+           <input type="email" name="email" placeholder="Enter your email" required>
+
+            <br>
+
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <br>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

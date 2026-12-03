@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EOS - Employee Dashboard</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f6fb;
+            display: flex;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 230px;
+            background-color: #263B50;
+            min-height: 100vh;
+            padding: 25px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background-color: #4e8ebb;
+        }
+
+        /* Main dashboard */
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .welcome-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #263B50;
+        }
+
+        .task-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .task-card h3 {
+            color: #263B50;
+        }
+
+        .task-card p {
+            color: #718096;
+        }
+
+        .task-button {
+            display: inline-block;
+            background-color: #4e8ebb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .task-button:hover {
+            background-color: #263B50;
+        }
+
+        .progress-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .task-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 150px;
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>EOS</h2>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/profile">My Profile</a>
+
+        <a href="/upload">Upload Documents</a>
+
+        <a href="/hr">HR Dashboard</a>
+
+        <a href="/tasks">My Tasks</a>
+
+        <a href="/progress">My Progress</a>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="welcome-section">
+
+            <h1>Employee Dashboard</h1>
+
+            <p>Welcome to your onboarding journey!</p>
+
+        </div>
+
+
+        <div class="progress-box">
+
+            <h2>Onboarding Overview</h2>
+
+            <p>Your onboarding activities will appear here.</p>
+
+        </div>
+
+
+        <h2>Your Onboarding Tasks</h2>
+
+
+        <div class="task-container">
+
+
+            <div class="task-card">
+
+                <h3>01. Employee Profile</h3>
+
+                <p>Complete your personal and professional information.</p>
+
+                <a href="/profile" class="task-button">
+                    Complete Profile
+                </a>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <h3>02. Upload Documents</h3>
+
+                <p>Submit your required onboarding documents.</p>
+
+                <a href="/upload" class="task-button">
+                    Upload Documents
+                </a>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <h3>03. Training Resources</h3>
+
+                <p>Access your assigned training materials.</p>
+
+                <a href="/training" class="task-button">
+                    View Training
+                </a>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <h3>04. Onboarding Progress</h3>
+
+                <p>Keep track of your onboarding activities.</p>
+
+                <a href="/progress" class="task-button">
+                    View Progress
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
+</html>
